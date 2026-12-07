@@ -72,7 +72,7 @@ def admin_only(func):
             uid = getattr(message.from_user, "id", "unknown")
             logger.warning("محاولة وصول غير مصرح بها من المستخدم %s", uid)
             _alert_unauthorized(message)
-            _safe_reply(message, "🚫 عذراً، هذا البوت خاص بالمسؤول فقط.")
+            _safe_reply(message, "Sorry, you do not have permission.")
             return
 
         now = time.monotonic()
