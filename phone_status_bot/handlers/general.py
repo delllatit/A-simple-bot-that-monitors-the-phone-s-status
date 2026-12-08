@@ -79,7 +79,8 @@ def register(bot):
         status = (
             "🟢 حالة البوت: يعمل\n"
             f"👤 المسؤولون: {', '.join(map(str, sorted(config.ADMIN_IDS)))}\n"
-            f"📄 سجل التشغيل: {config.LOG_FILE}\n"
+            f"📄 سجل الأحداث: {config.EVENT_LOG_FILE}\n"
+            f"⚠️ سجل الأخطاء: {config.ERROR_LOG_FILE}\n"
             f"🕐 الوقت: {time.strftime('%Y-%m-%d %H:%M:%S')}"
         )
         bot.reply_to(message, status)

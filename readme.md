@@ -40,7 +40,11 @@ Edit `.env`:
 |---|---|
 | `TELEGRAM_BOT_TOKEN` | Token from BotFather |
 | `ADMIN_ID` | Telegram user ID(s) allowed to use the bot |
-| `BOT_LOG_FILE` | Path of the log file |
+| `BOT_LOG_FILE` | Base path of the logs; event/error filenames are derived from it (default `~/bot-logs/mybot.log`) |
+| `BOT_EVENT_LOG_FILE` | Path of the events log (every action, INFO and above) |
+| `BOT_ERROR_LOG_FILE` | Path of the warnings/errors log (WARNING and above) |
+| `LOG_MAX_BYTES` | Max size of each log file in bytes before it is sent via Telegram and reset (default 1000000 = 1 MB) |
+| `LOG_BACKUP_COUNT` | Local backup copies kept after sending (default 1) |
 | `BATTERY_CHECK_INTERVAL` | Seconds between battery checks (default 1800) |
 | `RECORD_MAX_SECONDS` | Max length of an audio recording (default 600) |
 | `RATE_LIMIT_WINDOW` | Seconds between commands per user (default 3) |

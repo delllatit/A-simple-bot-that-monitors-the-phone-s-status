@@ -4,7 +4,13 @@
 
 - TELEGRAM_BOT_TOKEN   : توكن البوت (إلزامي)
 - ADMIN_ID             : معرف المسؤول أو قائمة معرفات مفصولة بفواصل (إلزامي)
-- BOT_LOG_FILE         : مسار ملف السجل (افتراضي: ~/bot-logs/mybot.log)
+- BOT_LOG_FILE         : المسار الأساسي للسجلات (افتراضي: ~/bot-logs/mybot.log) —
+                         منه يُشتقّ اسم سجل الأحداث والأخطاء
+- BOT_EVENT_LOG_FILE   : مسار سجل الأحداث (كل فعل، مستوى INFO فأعلى)
+- BOT_ERROR_LOG_FILE   : مسار سجل التحذيرات/الأخطاء (مستوى WARNING فأعلى)
+- LOG_MAX_BYTES       : الحد الأقصى لحجم كل ملف سجل بالبايت قبل إرساله
+                         وإعادة تعيينه (افتراضي: 1000000 = 1 م.ب.)
+- LOG_BACKUP_COUNT    : عدد النسخ الاحتياطية المحلية بعد الإرسال (افتراضي: 1)
 - BATTERY_CHECK_INTERVAL: فترة مراقبة البطارية بالثواني (افتراضي: 1800)
 - RECORD_MAX_SECONDS   : الحد الأقصى لمدة التسجيل الصوتي (افتراضي: 600)
 - RATE_LIMIT_WINDOW    : النافذة الزمنية لحد الطلبات لكل مستخدم بالثواني (افتراضي: 3)
@@ -32,6 +38,16 @@ ADMIN_IDS = {
 }
 
 LOG_FILE = os.getenv("BOT_LOG_FILE", str(Path.home() / "bot-logs" / "mybot.log"))
+LOG_DIR = Path(LOG_FILE).parent
+_BASE_LOG_NAME = Path(LOG_FILE).stem
+
+# ملحقان منفصلان: سجل الأحداث وسجل التحذيرات/الأخطاء
+EVENT_LOG_FILE = os.getenv(
+    "BOT_EVENT_LOG_FILE", str(LOG_DIR / f"{_BASE_LOG_NAME}_events.log"))
+ERROR_LOG_FILE = os.getenv(
+    "BOT_ERROR_LOG_FILE", str(LOG_DIR / f"{_BASE_LOG_NAME}_errors.log"))
+LOG_MAX_BYTES = int(os.getenv("LOG_MAX_BYTES", "1000000"))  # 1 م.ب.
+LOG_BACKUP_COUNT = max(1, int(os.getenv("LOG_BACKUP_COUNT", "1")))
 BATTERY_CHECK_INTERVAL = int(os.getenv("BATTERY_CHECK_INTERVAL", "1800"))
 RECORD_MAX_SECONDS = int(os.getenv("RECORD_MAX_SECONDS", "600"))
 RATE_LIMIT_WINDOW = int(os.getenv("RATE_LIMIT_WINDOW", "3"))
@@ -50,7 +66,7 @@ SMS_RATE_WINDOW = int(os.getenv("SMS_RATE_WINDOW", "60"))
 BATTERY_THRESHOLDS = [60, 50, 40, 30]
 
 # مجلد العمل المشترك (سجلات وملفات تسجيل صوتي)
-DATA_DIR = Path(LOG_FILE).parent
+DATA_DIR = LOG_DIR
 RECORDING_DIR = DATA_DIR
 
 # مسارات افتراضية خاصة ببيئة Termux
